@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Sınıf Fen Bilimleri | Maddeleri Tanıyalım</title>
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --surface-alt: #eef5fc;
+      --ink: #172538;
+      --muted: #52657d;
+      --border: #d5e2ef;
+      --primary: #1d6fd6;
+      --primary-dark: #1554a3;
+      --solid-color: #2b7de9;
+      --liquid-color: #0ea5a4;
+      --gas-color: #7c5dfa;
+      --success: #168a4b;
+      --success-bg: #e7f7ee;
+      --error: #c93b3b;
+      --error-bg: #fdecec;
+      --shadow: 0 10px 28px rgba(23, 37, 56, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(180deg, #e9f2fb 0%, var(--bg) 260px);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Üst Başlık ve İlerleme */
+    header.topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--liquid-color));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-box {
+      min-width: 190px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.35s ease;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #8ab8f5;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    /* Sekmeler */
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(29, 111, 214, 0.22);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 3px solid #8ab8f5;
+      outline-offset: 2px;
+    }
+
+    /* Paneller */
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Sekme 1: Hal Kartları */
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .state-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--surface);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .state-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(23, 37, 56, 0.06);
+    }
+
+    .state-card.selected[data-state="kati"] { border-color: var(--solid-color); background: #f5f9ff; }
+    .state-card.selected[data-state="sivi"] { border-color: var(--liquid-color); background: #f2fbfb; }
+    .state-card.selected[data-state="gaz"] { border-color: var(--gas-color); background: #f7f5ff; }
+
+    .state-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .pill-kati { background: var(--solid-color); }
+    .pill-sivi { background: var(--liquid-color); }
+    .pill-gaz { background: var(--gas-color); }
+
+    .particle-box {
+      height: 118px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px dashed #b9cde2;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .particle.kati {
+      background: var(--solid-color);
+      animation: vibrate 1.4s infinite ease-in-out;
+    }
+
+    .particle.sivi {
+      background: var(--liquid-color);
+      animation: slideFlow 2.2s infinite ease-in-out;
+    }
+
+    .particle.gaz {
+      background: var(--gas-color);
+      animation: bounceGas 2.6s infinite linear;
+    }
+
+    @keyframes vibrate {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(2px, -2px); }
+    }
+
+    @keyframes slideFlow {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(9px); }
+    }
+
+    @keyframes bounceGas {
+      0%, 100% { transform: translate(0px, 0px); }
+      33% { transform: translate(14px, -10px); }
+      66% { transform: translate(-12px, 11px); }
+    }
+
+    .prop-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+
+    .prop-list li {
+      margin-bottom: 5px;
+    }
+
+    .examples-tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    /* Sekme 2: Kap Değiştirme Laboratuvarı */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .lab-layout {
+        grid-template-columns: 1fr;
+      }
+      nav.tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .controls-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .vessel-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .vessel {
+      border: 4px solid #3c5370;
+      border-top: none;
+      border-radius: 0 0 22px 22px;
+      background: rgba(255, 255, 255, 0.72);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      transition: width 0.35s ease, height 0.35s ease;
+    }
+
+    .vessel.beaker { width: 170px; height: 175px; }
+    .vessel.bowl { width: 230px; height: 120px; border-radius: 0 0 80px 80px; }
+    .vessel.flask { width: 140px; height: 195px; }
+
+    .substance-visual {
+      width: 100%;
+      transition: all 0.35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Katı: kap şekline uymayan sabit blok */
+    .substance-visual.kati {
+      width: 78px;
+      height: 56px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: var(--solid-color);
+    }
+
+    /* Sıvı: tabana yayılan, hacmi sabit */
+    .substance-visual.sivi {
+      width: 100%;
+      height: 68px;
+      border-radius: 0 0 16px 16px;
+      background: linear-gradient(180deg, rgba(14, 165, 164, 0.78), var(--liquid-color));
+    }
+
+    .vessel.bowl .substance-visual.sivi {
+      height: 54px;
+      border-radius: 0 0 74px 74px;
+    }
+
+    /* Gaz: tüm kabı dolduran dağılım */
+    .substance-visual.gaz {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 35%, rgba(124, 93, 250, 0.28), rgba(124, 93, 250, 0.12));
+      color: #482cc7;
+      align-items: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .observation-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* Sekme 3: Mini Uygulama / Sınıflandırma */
+    .quiz-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .question-prompt {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f3f8ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      display: none;
+      margin-bottom: 14px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #9ad9b6;
+    }
+
+    .feedback.err {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid #f2b4b4;
+    }
+
+    .summary-box {
+      text-align: center;
+      padding: 24px 16px;
+      display: none;
+    }
+
+    .summary-box.show {
+      display: block;
+    }
+
+    .summary-score {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">3F</div>
+        <div>
+          <h1>Maddeleri Tanıyalım</h1>
+          <p>3. Sınıf Fen Bilimleri • Katı, Sıvı ve Gaz Maddeler</p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>İlerleme</span>
+            <span id="progressText">0 / 3 Adım</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-ghost" id="soundToggle" type="button" aria-pressed="true" title="Ses efektlerini aç veya kapat">
+          🔊 Ses Açık
+        </button>
+        <button class="btn btn-ghost" id="resetAllBtn" type="button" title="İlerlemeyi sıfırla">
+          ↺ Sıfırla
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Öğrenme Bölümleri">
+      <button class="tab-btn" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-tab="1">
+        1. Halleri Keşfet
+      </button>
+      <button class="tab-btn" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-tab="2">
+        2. Kap Laboratuvarı
+      </button>
+      <button class="tab-btn" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-tab="3">
+        3. Mini Uygulama
+      </button>
+    </nav>
+
+    <!-- BÖLÜM 1: HALLERİ KEŞFET -->
+    <section class="panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+      <div class="section-header">
+        <h2>Maddenin Üç Hali</h2>
+        <p>Çevremizdeki maddeler katı, sıvı veya gaz halde bulunabilir. Taneciklerin nasıl durduğunu ve özelliklerini incele.</p>
+      </div>
+
+      <div class="state-grid" id="stateGrid"></div>
+    </section>
+
+    <!-- BÖLÜM 2: KAP LABORATUVARI -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+      <div class="section-header">
+        <h2>Kap Değiştirme Laboratuvarı</h2>
+        <p>Bir madde seç ve farklı kaplara koyduğunda şeklinin ve kapladığı alanın nasıl değiştiğini gözlemle.</p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="controls-box">
+          <div class="control-group">
+            <label>1. Madde Seç</label>
+            <div class="chip-row" id="substanceChips">
+              <button class="chip active" type="button" data-substance="silgi" data-state="kati" data-name="Silgi">Silgi (Katı)</button>
+              <button class="chip" type="button" data-substance="su" data-state="sivi" data-name="Su">Su (Sıvı)</button>
+              <button class="chip" type="button" data-substance="hava" data-state="gaz" data-name="Hava">Hava (Gaz)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>2. Kabı Değiştir</label>
+            <div class="chip-row" id="vesselChips">
+              <button class="chip active" type="button" data-vessel="beaker" data-name="Dar Beher">Dar Beher</button>
+              <button class="chip" type="button" data-vessel="bowl" data-name="Geniş Kase">Geniş Kase</button>
+              <button class="chip" type="button" data-vessel="flask" data-name="İnce Şişe">İnce Şişe</button>
+            </div>
+          </div>
+
+          <div class="observation-box" id="labObservation" aria-live="polite"></div>
+        </div>
+
+        <div class="vessel-stage">
+          <div class="vessel beaker" id="vesselEl">
+            <div class="substance-visual kati" id="substanceEl">Silgi</div>
+          </div>
+          <small id="vesselCaption" style="color: var(--muted); font-weight: 600;">Dar Beher içinde Silgi</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: MİNİ UYGULAMA -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+      <div class="section-header">
+        <h2>Mini Uygulama: Halini Bul!</h2>
+        <p>Günlük hayattan verilen örneklerin hangi halde olduğunu seç ve nedenini öğren.</p>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <div class="question-meta">
+          <span id="questionCounter">Soru 1 / 6</span>
+          <span id="scoreBadge">Puan: 0</span>
+        </div>
+        <p class="question-prompt" id="questionText"></p>
+        <div class="option-grid" id="optionGrid">
+          <button class="option-btn" type="button" data-answer="Katı">🧱 Katı</button>
+          <button class="option-btn" type="button" data-answer="Sıvı">💧 Sıvı</button>
+          <button class="option-btn" type="button" data-answer="Gaz">💨 Gaz</button>
+        </div>
+        <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button class="btn btn-primary" id="nextQuestionBtn" type="button" disabled>Sonraki Soru →</button>
+        </div>
+      </div>
+
+      <div class="summary-box" id="summaryBox">
+        <h3>Etkinlik Tamamlandı!</h3>
+        <div class="summary-score" id="finalScore"></div>
+        <p id="finalMessage" style="color: var(--muted); margin-bottom: 18px;"></p>
+        <button class="btn btn-primary" id="restartQuizBtn" type="button">Tekrar Çöz</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STATES_DATA = [
+      {
+        key: "kati",
+        title: "Katı Maddeler",
+        pill: "Katı",
+        pillClass: "pill-kati",
+        props: [
+          "Belirli bir şekilleri vardır; dış etki olmadıkça şekilleri değişmez.",
+          "Tanecikleri birbirine çok yakındır ve düzenli durur."
+        ],
+        examples: "Örnekler: Taş, kalem, buz, masa, elma."
+      },
+      {
+        key: "sivi",
+        title: "Sıvı Maddeler",
+        pill: "Sıvı",
+        pillClass: "pill-sivi",
+        props: [
+          "Belirli şekilleri yoktur; kondukları kabın şeklini alırlar.",
+          "Akışkandırlar; tanecikleri birbirinin üzerinden kayabilir."
+        ],
+        examples: "Örnekler: Su, süt, zeytinyağı, meyve suyu."
+      },
+      {
+        key: "gaz",
+        title: "Gaz Maddeler",
+        pill: "Gaz",
+        pillClass: "pill-gaz",
+        props: [
+          "Belirli şekilleri yoktur; bulundukları kabın her yerine yayılırlar.",
+          "Tanecikleri birbirinden uzaktır ve her yöne serbestçe hareket eder."
+        ],
+        examples: "Örnekler: Hava, balondaki helyum, su buharı, rüzgar."
+      }
+    ];
+
+    const QUESTIONS = [
+      {
+        prompt: "Bardağa doldurulan süt, bardağın şeklini alır ve döküldüğünde akar. Süt hangi haldedir?",
+        answer: "Sıvı",
+        reason: "Sıvılar belirli şekle sahip değildir, akışkandır ve kondukları kabın şeklini alırlar."
+      },
+      {
+        prompt: "Çantamızdaki defter ve kalem kutusu, farklı çantalara konsa da şekillerini korur. Bunlar hangi haldedir?",
+        answer: "Katı",
+        reason: "Katı maddelerin belirli bir şekli vardır; başka bir yere konduklarında şekilleri değişmez."
+      },
+      {
+        prompt: "Şişirilen bir balonun içini tamamen dolduran madde hangi haldedir?",
+        answer: "Gaz",
+        reason: "Gaz maddeler bulundukları kabın her yerine yayılır ve kabın şeklini alır."
+      },
+      {
+        prompt: "Tenceredeki su kaynadığında yükselen görünmez su buharı maddenin hangi halidir?",
+        answer: "Gaz",
+        reason: "Su buharı gaz halindedir; ortama dağılır ve belirli bir şekli yoktur."
+      },
+      {
+        prompt: "Kâseye konulan zeytinyağı kâsenin alt kısmına yayılır ama kendi başına taşmaz. Zeytinyağı hangi haldedir?",
+        answer: "Sıvı",
+        reason: "Zeytinyağı sıvıdır; konduğu kabın şeklini alır ve akışkan özelliğe sahiptir."
+      },
+      {
+        prompt: "Bahçedeki kaya parçası yere düştüğünde kırılmazsa şekli nasıl kalır ve hangi haldedir?",
+        answer: "Katı",
+        reason: "Kaya katı bir maddedir; dışarıdan kırıcı bir etki olmadıkça şeklini korur."
+      }
+    ];
+
+    const state = {
+      visitedTabs: new Set([1]),
+      selectedStateCard: "kati",
+      labSubstance: { id: "silgi", state: "kati", name: "Silgi" },
+      labVessel: { id: "beaker", name: "Dar Beher" },
+      qIndex: 0,
+      score: 0,
+      answered: false,
+      quizCompleted: false,
+      soundEnabled: true
+    };
+
+    // Hafif Web Audio geri bildirimi (harici dosya gerektirmez)
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === "ok") {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "err") {
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(185, now + 0.1);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else {
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+      } catch (_) {
+        // Ses bağlamı engellenirse sessizce devam et
+      }
+    }
+
+    function renderStateCards() {
+      const grid = document.getElementById("stateGrid");
+      grid.innerHTML = "";
+
+      STATES_DATA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = `state-card ${state.selectedStateCard === item.key ? "selected" : ""}`;
+        card.dataset.state = item.key;
+
+        const particleBox = document.createElement("div");
+        particleBox.className = "particle-box";
+        particleBox.setAttribute("aria-hidden", "true");
+
+        const count = item.key === "kati" ? 18 : item.key === "sivi" ? 12 : 7;
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement("span");
+          p.className = `particle ${item.key}`;
+          if (item.key === "kati") {
+            const col = i % 6;
+            const row = Math.floor(i / 6);
+            p.style.left = `${34 + col * 20}px`;
+            p.style.top = `${24 + row * 22}px`;
+          } else if (item.key === "sivi") {
+            const col = i % 6;
+            const row = Math.floor(i / 6);
+            p.style.left = `${28 + col * 24}px`;
+            p.style.top = `${66 + row * 20}px`;
+          } else {
+            p.style.left = `${20 + ((i * 37) % 150)}px`;
+            p.style.top = `${16 + ((i * 29) % 78)}px`;
+          }
+          particleBox.appendChild(p);
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="state-top">
+              <h3 style="margin:0; font-size:1.08rem;">${item.title}</h3>
+              <span class="pill ${item.pillClass}">${item.pill}</span>
+            </div>
+          </div>
+        `;
+        card.insertBefore(particleBox, card.children[1] || null);
+
+        const list = document.createElement("ul");
+        list.className = "prop-list";
+        item.props.forEach((pr) => {
+          const li = document.createElement("li");
+          li.textContent = pr;
+          list.appendChild(li);
+        });
+
+        const ex = document.createElement("div");
+        ex.className = "examples-tag";
+        ex.textContent = item.examples;
+
+        card.appendChild(list);
+        card.appendChild(ex);
+
+        card.addEventListener("click", () => {
+          state.selectedStateCard = item.key;
+          playTone("tap");
+          renderStateCards();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderLab() {
+      const vesselEl = document.getElementById("vesselEl");
+      const substanceEl = document.getElementById("substanceEl");
+      const obsEl = document.getElementById("labObservation");
+      const capEl = document.getElementById("vesselCaption");
+
+      vesselEl.className = `vessel ${state.labVessel.id}`;
+      substanceEl.className = `substance-visual ${state.labSubstance.state}`;
+      substanceEl.textContent = state.labSubstance.name;
+      capEl.textContent = `${state.labVessel.name} içinde ${state.labSubstance.name}`;
+
+      if (state.labSubstance.state === "kati") {
+        obsEl.innerHTML = `<strong>Gözlem:</strong> <em>${state.labSubstance.name}</em> bir katıdır. <strong>${state.labVessel.name}</strong> içine konduğunda kendi şeklini korur.`;
+      } else if (state.labSubstance.state === "sivi") {
+        obsEl.innerHTML = `<strong>Gözlem:</strong> <em>${state.labSubstance.name}</em> bir sıvıdır. Akışkan olduğu için <strong>${state.labVessel.name}</strong> kabının tabanına yayılır ve şeklini alır.`;
+      } else {
+        obsEl.innerHTML = `<strong>Gözlem:</strong> <em>${state.labSubstance.name}</em> bir gazdır. Kabın içindeki boşluğa dağılır ve <strong>${state.labVessel.name}</strong> hacmine yayılır.`;
+      }
+    }
+
+    function renderQuestion() {
+      const quizCard = document.getElementById("quizCard");
+      const summaryBox = document.getElementById("summaryBox");
+
+      if (state.quizCompleted) {
+        quizCard.style.display = "none";
+        summaryBox.classList.add("show");
+        const maxScore = QUESTIONS.length * 10;
+        document.getElementById("finalScore").textContent = `${state.score} / ${maxScore} Puan`;
+        const ratio = state.score / maxScore;
+        document.getElementById("finalMessage").textContent =
+          ratio >= 0.8
+            ? "Harika iş çıkardın! Katı, sıvı ve gaz maddelerin özelliklerini çok iyi ayırt ediyorsun."
+            : ratio >= 0.5
+            ? "Güzel gidiyorsun! Kap Laboratuvarı bölümüne tekrar göz atarak bilgini pekiştirebilirsin."
+            : "Bu bir başlangıç! İpuçlarını okuyarak yeniden deneyebilirsin.";
+        return;
+      }
+
+      quizCard.style.display = "block";
+      summaryBox.classList.remove("show");
+
+      const q = QUESTIONS[state.qIndex];
+      document.getElementById("questionCounter").textContent = `Soru ${state.qIndex + 1} / ${QUESTIONS.length}`;
+      document.getElementById("scoreBadge").textContent = `Puan: ${state.score}`;
+      document.getElementById("questionText").textContent = q.prompt;
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback";
+      fb.textContent = "";
+
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.disabled = !state.answered;
+      nextBtn.textContent = state.qIndex === QUESTIONS.length - 1 ? "Sonucu Gör ✓" : "Sonraki Soru →";
+
+      document.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.disabled = state.answered;
+      });
+    }
+
+    function updateProgress() {
+      const completedCount = state.visitedTabs.size + (state.quizCompleted ? 1 : 0);
+      const totalSteps = 4;
+      const pct = Math.min(100, Math.round((completedCount / totalSteps) * 100));
+
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressBar").setAttribute("aria-valuenow", pct);
+      document.getElementById("progressText").textContent = `${completedCount} / ${totalSteps} Adım`;
+    }
+
+    function switchTab(tabNum) {
+      state.visitedTabs.add(Number(tabNum));
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isCurrent = Number(btn.dataset.tab) === Number(tabNum);
+        btn.setAttribute("aria-selected", String(isCurrent));
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `panel-${tabNum}`);
+      });
+      playTone("tap");
+      updateProgress();
+    }
+
+    // Olay Dinleyicileri
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("#substanceChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#substanceChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.labSubstance = {
+          id: chip.dataset.substance,
+          state: chip.dataset.state,
+          name: chip.dataset.name
+        };
+        playTone("tap");
+        renderLab();
+      });
+    });
+
+    document.querySelectorAll("#vesselChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#vesselChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.labVessel = {
+          id: chip.dataset.vessel,
+          name: chip.dataset.name
+        };
+        playTone("tap");
+        renderLab();
+      });
+    });
+
+    document.querySelectorAll(".option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.answered) return;
+        state.answered = true;
+        const chosen = btn.dataset.answer;
+        const q = QUESTIONS[state.qIndex];
+        const fb = document.getElementById("feedbackBox");
+
+        if (chosen === q.answer) {
+          state.score += 10;
+          playTone("ok");
+          fb.className = "feedback show ok";
+          fb.textContent = `Doğru! ${q.reason}`;
+        } else {
+          playTone("err");
+          fb.className = "feedback show err";
+          fb.textContent = `Tam değil, doğru cevap "${q.answer}". ${q.reason}`;
+        }
+
+        document.getElementById("scoreBadge").textContent = `Puan: ${state.score}`;
+        document.getElementById("nextQuestionBtn").disabled = false;
+        document.querySelectorAll(".option-btn").forEach((b) => (b.disabled = true));
+      });
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      if (!state.answered) return;
+      state.answered = false;
+      if (state.qIndex < QUESTIONS.length - 1) {
+        state.qIndex += 1;
+      } else {
+        state.quizCompleted = true;
+      }
+      playTone("tap");
+      renderQuestion();
+      updateProgress();
+    });
+
+    document.getElementById("restartQuizBtn").addEventListener("click", () => {
+      state.qIndex = 0;
+      state.score = 0;
+      state.answered = false;
+      state.quizCompleted = false;
+      playTone("tap");
+      renderQuestion();
+      updateProgress();
+    });
+
+    document.getElementById("soundToggle").addEventListener("click", (e) => {
+      state.soundEnabled = !state.soundEnabled;
+      e.currentTarget.setAttribute("aria-pressed", String(state.soundEnabled));
+      e.currentTarget.textContent = state.soundEnabled ? "🔊 Ses Açık" : "🔇 Ses Kapalı";
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state.visitedTabs = new Set([1]);
+      state.selectedStateCard = "kati";
+      state.qIndex = 0;
+      state.score = 0;
+      state.answered = false;
+      state.quizCompleted = false;
+      switchTab(1);
+      renderStateCards();
+      renderQuestion();
+      updateProgress();
+    });
+
+    // Başlangıç Render
+    renderStateCards();
+    renderLab();
+    renderQuestion();
+    updateProgress();
+  </script>
+</body>
+</html>
